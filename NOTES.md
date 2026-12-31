@@ -24,3 +24,46 @@ TODO: run these in a fresh session, then replace this section with what you saw.
 - `/memory` shows `CLAUDE.md` loaded:
 - `/permissions` shows the allow, ask and deny rules:
 - Asked "How do I run the tests here?" and Claude answered from `CLAUDE.md`:
+
+ > Project instructions   Checked in at ./CLAUDE.md
+
+ Permissions  Allow   
+
+  Claude Code won't ask to use these tools. Rules off in auto mode are hidden.
+
+    Bash(npm run lint:*)
+    Bash(npm test:*)
+    PowerShell(npm run lint:*)
+    PowerShell(npm test:*)
+
+ Permissions   Ask
+
+  Claude Code will always ask for confirmation before using these tools.
+
+    Bash(git push:*)
+    PowerShell(git push:*)
+
+Permissions  Deny
+
+Claude Code will always reject requests to use denied tools.
+
+  Bash(git push --force:*)
+  Bash(git push -f:*)
+  PowerShell(git push --force:*)
+  PowerShell(git push -f:*)
+  Read(./.env)
+
+> How do I run the tests here?
+
+Run the whole suite from the project root:
+
+npm test
+
+If you haven't installed dependencies yet, run npm install first.
+
+To run less than the full suite:
+
+- One file: node --test tests/users.test.js
+- Tests matching a name: node --test --test-name-pattern="returns 404" tests/users.test.js
+
+The tests use Node's built-in runner with supertest, so you don't need to start the server first. CI runs npm run lint before the tests, on Node 22, so run lint too before you push.
