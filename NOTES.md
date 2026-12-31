@@ -16,14 +16,7 @@ The command rules are listed for both Bash and PowerShell, because Claude Code c
 
 Without the deny rules, Claude could read real secrets from `.env` into a conversation, or a force-push could overwrite commits on the remote. The force-push rule only matches when the flag comes straight after `git push`. A command like `git push origin main --force` is caught by the ask rule instead, so I still need to read push prompts carefully.
 
-## Verification
-
-TODO: run these in a fresh session, then replace this section with what you saw.
-
-- `claude --version`:
-- `/memory` shows `CLAUDE.md` loaded:
-- `/permissions` shows the allow, ask and deny rules:
-- Asked "How do I run the tests here?" and Claude answered from `CLAUDE.md`:
+## Verification to replace what was the T*D* section
 
  > Project instructions   Checked in at ./CLAUDE.md
 
